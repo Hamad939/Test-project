@@ -35,7 +35,7 @@ function OrderSummary({ cartItems, onUpdateQuantity }) {
                 className="h-24 w-20 rounded-[20px] object-cover"
               />
               <div className="min-w-0 flex-1">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start justify-between gap-1  md:gap-3 ">
                   <div>
                     <h3 className="text-base font-semibold text-[var(--color-ink)]">
                       {item.name}
@@ -44,8 +44,9 @@ function OrderSummary({ cartItems, onUpdateQuantity }) {
                       {item.price} Rs
                     </p>
                   </div>
-                  <p className="font-brand text-2xl text-[var(--color-ink)]">
-                    {item.price * item.quantity}Rs
+                  <p className=" flex flex-wrap font-brand text-xl text-[var(--color-ink)]">
+                    <span>{item.price * item.quantity}</span>
+                    <span>Rs</span>
                   </p>
                 </div>
 

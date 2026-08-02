@@ -1,8 +1,8 @@
 function ProductCard({ product, onAddToCart, onBuyNow }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[20px] sm:rounded-[28px] border border-white/70 bg-white shadow-[0_10px_30px_rgba(88,66,44,0.05)] sm:shadow-[0_24px_60px_rgba(88,66,44,0.07)]">
+    <article className="group flex h-[320px]  md:h-[490px]  flex-col overflow-hidden rounded-[20px] sm:rounded-[28px] border border-white/70 bg-white shadow-[0_10px_30px_rgba(88,66,44,0.05)] sm:shadow-[0_24px_60px_rgba(88,66,44,0.07)]">
       {/* Fixed Aspect Ratio Image */}
-      <div className="aspect-[4/5] overflow-hidden bg-[var(--color-cream-deep)]">
+      <div className="aspect-4/5 overflow-hidden bg-[var(--color-cream-deep)]">
         <img
           src={product.image}
           alt={product.name}
@@ -37,14 +37,14 @@ function ProductCard({ product, onAddToCart, onBuyNow }) {
           <button
             type="button"
             onClick={() => onAddToCart(product)}
-            className="h-9 sm:h-11 rounded-full border border-[var(--color-line)] text-[10px] sm:text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-blush)]"
+            className="cursor-pointer h-9 sm:h-11 rounded-full border border-[var(--color-line)] text-[10px] sm:text-sm font-medium text-[var(--color-ink)] transition hover:border-[var(--color-accent)] hover:bg-[var(--color-blush)]"
           >
             Add to Cart
           </button>
           <button
             type="button"
             onClick={() => onBuyNow(product)}
-            className="h-9 sm:h-11 rounded-full bg-[var(--color-accent)] text-[10px] sm:text-sm font-medium text-white transition hover:bg-[var(--color-accent-strong)]"
+            className="cursor-pointer h-9 sm:h-11 rounded-full bg-[var(--color-accent)] text-[10px] sm:text-sm font-medium text-white transition hover:bg-[var(--color-accent-strong)]"
           >
             Buy Now
           </button>

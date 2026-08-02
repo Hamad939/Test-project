@@ -1,6 +1,7 @@
-import Hero from '../components/Hero'
-import SectionHeading from '../components/SectionHeading'
-import ProductGrid from '../components/ProductGrid'
+import Hero from "../components/Hero";
+import SectionHeading from "../components/SectionHeading";
+import ProductGrid from "../components/ProductGrid";
+import ContactForm from "../components/ContactForm";
 
 function HomePage({ products, onAddToCart, onBuyNow, onShopNow }) {
   return (
@@ -24,10 +25,13 @@ function HomePage({ products, onAddToCart, onBuyNow, onShopNow }) {
               onBuyNow={onBuyNow}
             />
           </div>
+          <div id="contact" className="mt-10">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </main>
-  )
+  );
 }
 
-export default HomePage
+export default HomePage;

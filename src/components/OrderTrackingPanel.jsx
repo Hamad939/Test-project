@@ -1,15 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { supabase } from "../supabaseClient";
+
+const DELIVERY_CHARGES = 250;
+
 function formatCurrency(amount) {
   return "Rs. " + Number(amount || 0).toLocaleString("en-PK");
 }
-const delivery = 250;
 
 function formatDate(value) {
-  if (!value) {
-    return "Recently placed";
-  }
-
+  if (!value) return "Recently placed";
   return new Intl.DateTimeFormat("en-PK", {
     dateStyle: "medium",
     timeStyle: "short",
@@ -17,15 +16,8 @@ function formatDate(value) {
 }
 
 function normalizeStatus(status) {
-  // 1. Fallback if status is null, undefined, or empty string
-  if (!status) {
-    return "Pending";
-  }
-
-  // 2. Trim whitespace and make it "Title Case"
-  // (Turns "shipped " or "SHIPPED" into "Shipped")
+  if (!status) return "Pending";
   const cleanStatus = status.trim().toLowerCase();
-
   return cleanStatus.charAt(0).toUpperCase() + cleanStatus.slice(1);
 }
 
@@ -35,8 +27,9 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const fetchOrders = async (phoneNumber) => {
-    if (!phoneNumber) {
+  const fetchOrders = useCallback(async (phoneNumber) => {
+    const trimmedPhone = phoneNumber?.trim();
+    if (!trimmedPhone) {
       setOrders([]);
       setErrorMessage("");
       return;
@@ -44,12 +37,12 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
 
     setIsLoading(true);
     setErrorMessage("");
+
     const { data, error } = await supabase
       .from("orders")
       .select("*")
-      .eq("phone_number", phoneNumber)
-      .order("id", { ascending: false }) // Sort by ID (highest/newest first)
-      .limit(1);
+      .eq("phone_number", trimmedPhone)
+      .order("id", { ascending: false }); // Fetches all orders, newest first
 
     setIsLoading(false);
 
@@ -59,27 +52,12 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
       return;
     }
 
-    const sortedOrders = [...(data || [])].sort((firstOrder, secondOrder) => {
-      const firstValue =
-        firstOrder.created_at ||
-        firstOrder.id ||
-        firstOrder.customer_name ||
-        "";
-      const secondValue =
-        secondOrder.created_at ||
-        secondOrder.id ||
-        secondOrder.customer_name ||
-        "";
+    setOrders(data || []);
 
-      return String(secondValue).localeCompare(String(firstValue));
-    });
-
-    setOrders(sortedOrders);
-
-    if (sortedOrders.length === 0) {
+    if (!data || data.length === 0) {
       setErrorMessage("No orders found for this phone number yet.");
     }
-  };
+  }, []);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -88,11 +66,10 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
 
   useEffect(() => {
     setSearchPhone(initialPhoneNumber);
-
     if (initialPhoneNumber) {
       fetchOrders(initialPhoneNumber);
     }
-  }, [initialPhoneNumber, refreshKey]);
+  }, [initialPhoneNumber, refreshKey, fetchOrders]);
 
   return (
     <section className="rounded-[32px] border border-white/70 bg-white p-6 shadow-[0_24px_60px_rgba(88,66,44,0.07)] sm:p-8">
@@ -134,7 +111,7 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
       )}
 
       {orders.length > 0 && (
-        <div className="mt-6 space-y-4">
+        <div className="mt-6 space-y-4 max-h-[60vh] overflow-y-auto pr-1">
           {orders.map((order, index) => (
             <article
               key={order.id || `${order.phone_number}-${index}`}
@@ -149,7 +126,7 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
                     {formatDate(order.created_at)}
                   </p>
                 </div>
-                <span className="inline-flex rounded-full bg-[var(--color-blush)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-ink)]">
+                <span className="inline-flex self-start rounded-full bg-[var(--color-blush)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-ink)]">
                   {normalizeStatus(order.status)}
                 </span>
               </div>
@@ -159,7 +136,9 @@ function OrderTrackingPanel({ initialPhoneNumber = "", refreshKey = 0 }) {
                   <span className="font-medium text-[var(--color-ink)]">
                     Total:
                   </span>{" "}
-                  {formatCurrency(order.total_price + delivery)}
+                  {formatCurrency(
+                    Number(order.total_price || 0) + DELIVERY_CHARGES,
+                  )}
                 </p>
                 <p>
                   <span className="font-medium text-[var(--color-ink)]">

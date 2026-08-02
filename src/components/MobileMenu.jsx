@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 const links = [
   { id: "top", label: "Home" },
   { id: "collections", label: "Collections" },
+  { id: "contact", label: "Contact us" },
   { id: "about", label: "About" },
 ];
 
