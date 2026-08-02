@@ -47,7 +47,7 @@ function MobileMenu({ currentPage, isOpen, onClose, onNavigate }) {
               key={link.id}
               type="button"
               onClick={() => onNavigate(link.id)}
-              className={`cursor-pointer block w-full rounded-2xl px-4 py-4 text-left text-lg transition ${
+              className={`  cursor-pointer block w-full rounded-2xl px-4 py-4 text-left text-lg transition ${
                 currentPage === "home" && link.id === "top"
                   ? "bg-[var(--color-blush)] text-[var(--color-ink)]"
                   : "text-[var(--color-muted)] hover:bg-white hover:text-[var(--color-ink)]"

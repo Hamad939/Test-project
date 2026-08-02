@@ -103,7 +103,7 @@ function CheckoutPage({
       .join(", ");
 
     const whatsappMessage = encodeURIComponent(
-      `🛍️ New Order Received!\nOrder ID: ${createdOrderId}\nName: ${formData.fullName}\nItems: ${itemsSummary}\nTotal: ${totalPrice}\nAddress: ${formData.shippingAddress}, ${formData.city}`,
+      `🛍️ New Order Placed!\nOrder ID: ${createdOrderId}\nName: ${formData.fullName}\nItems: ${itemsSummary}\nTotal: ${totalPrice}\nAddress: ${formData.shippingAddress}, ${formData.city}`,
     );
 
     // 2. Build the URL
@@ -112,9 +112,6 @@ function CheckoutPage({
 
     // --- NEW: Save phone to local storage ---
     localStorage.setItem("lastOrderPhone", normalizedPhoneNumber);
-
-    // 3. THE DIRECT JUMP
-    window.location.href = nextWhatsappUrl;
 
     // 4. Update UI
     setTrackingPhoneNumber(normalizedPhoneNumber);
